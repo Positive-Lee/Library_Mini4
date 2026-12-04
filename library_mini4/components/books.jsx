@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/books";
+const API_URL = "http://localhost:8080/books";
 
 // 전체 도서 조회
 export async function getBooks() {

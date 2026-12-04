@@ -169,23 +169,32 @@
       "createdAt": "2026-11-24T02:40:22.144Z",
       "id": "Vzt8mam"
     },
-        {
+    {
       "bookId": "1",
       "author": "익명의 악플러1",
       "content": "노잼",
       "createdAt": "2026-11-24T02:50:22.144Z",
       "id": "Vzt8mam"
     }
-
   ],
   "users": [
     {
-      "userId": "honghw",
+      "id": 1,
       "pw": "0926",
       "name": "홍혜원",
+      "nickname": "hongch",
       "email": "hong@naver.com",
       "createdAt": "2026-11-24T02:50:22.144Z",
       "updatedAt": "2026-11-24T02:50:22.144Z"
+    },
+    {
+      "email": "honghw926@gmail.com",
+      "pw": "honghong",
+      "name": "홍혜",
+      "nickname": " hongch",
+      "createdAt": "2026-12-04T06:42:06.352Z",
+      "updatedAt": "2026-12-04T06:42:06.352Z",
+      "id": 2
     }
   ]
 }

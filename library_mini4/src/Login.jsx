@@ -1,11 +1,24 @@
-import {userState} from "react";
+import {useState} from "react";
+import {useNavigate, Link} from "react-router-dom";
+import {login} from "../components/auth";
 
-function Login() {
-    const [userId, setUserId] = useState("");
+function Login({onLogin}) {
+    const [email, setEmail] = useState("");
     const [pw, setPw] = useState("");
+    const [error, setError] = useState("");
+    const navigate = useNavigate();
 
-    const handleLogin = () => {
+    const handleLogin = async(e) => {
         e.preventDefault();
+        setError("");
+
+        try {
+            const user = await login(email, pw);
+            onLogin(user);
+            navigate("/");
+        } catch (error) {
+            setError("로그인 실패", error.message);
+        }
     };
     return (
     <div className="login-page">
@@ -14,13 +27,13 @@ function Login() {
         <p>Genie Library에 오신 것을 환영합니다.</p>
 
         <form onSubmit={handleLogin}>
-          <label htmlFor="userId">아이디</label>
+          <label htmlFor="email">이메일</label>
           <input
-            id="userId"
+            id="email"
             type="text"
-            placeholder="아이디를 입력하세요"
-            value={userId}
-            onChange={(e) => setUserId(e.target.value)}
+            placeholder="이메일을 입력하세요"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             autoComplete="username"
             required
           />
@@ -43,7 +56,7 @@ function Login() {
 
         <div className="signup-link">
           아직 회원이 아니신가요?
-          <button type="button">회원가입</button>
+          <Link to="/signup">회원가입</Link>
         </div>
       </div>
     </div>

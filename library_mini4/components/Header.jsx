@@ -3,7 +3,7 @@ import { useNavigate, NavLink } from "react-router-dom";
 import logo from "./Genie_Library_Logo.png";
 
 
-function Header({ onSearch }) {
+function Header({ onSearch, user, onLogout }) {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
   
@@ -51,9 +51,23 @@ function Header({ onSearch }) {
         </button>
         
       </form>
-      <NavLink to="/Login" className="header-login">
+      <div className="header-auth">
+  {user ? (
+    <>
+      <span>{user.nickname}님</span>
+      <button
+        className="header-login"
+        onClick={onLogout}
+      >
+        로그아웃
+      </button>
+    </>
+  ) : (
+    <NavLink to="/login" className="header-login">
       로그인
-      </NavLink>
+    </NavLink>
+  )}
+</div>
     </header>
   );
 }

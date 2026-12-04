@@ -29,7 +29,7 @@ function BookContent() {
       if (!book) return;
 
       try {
-        const res = await fetch(`http://localhost:3000/books/${id}`, {
+        const res = await fetch(`http://localhost:8080/books/${id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",

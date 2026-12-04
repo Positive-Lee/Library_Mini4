@@ -10,8 +10,31 @@ import Home from './Home';
 import BookContent from './BookContent';
 import BookEdit from './BookEdit';
 import Login from './Login';
+import Signup from './Signup';
 
 function App() {
+  const [user, setUser] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem("user"));
+  } catch {
+    return null;
+  }
+});
+
+const handleLogin = (data) => {
+  const {accessToken, ...userInfo} = data;
+  setUser(userInfo);
+  localStorage.setItem("user", JSON.stringify(userInfo));
+  localStorage.setItem("accessToken", accessToken);
+};
+
+const handleLogout = () => {
+  setUser(null);
+  localStorage.removeItem("user");
+  localStorage.removeItem("accessToken");
+  navigate("/");
+};
+
   const [searchKeyword, setSearchKeyword] = useState("");
   const navigate = useNavigate();
 
@@ -22,7 +45,9 @@ function App() {
 
   return (
     <>
-      <Header onSearch={handleSearch} />
+      <Header onSearch={handleSearch}
+      user={user}
+      onLogout={handleLogout} />
 
       <Navigation />
 
@@ -49,7 +74,10 @@ function App() {
   <Route path="/books/:id/edit" element={<BookEdit />} />
 
   {/* 로그인 페이지 */}
-  <Route path="/login" element={<Login />} />
+  <Route path="/login" element={<Login onLogin={handleLogin} />} />
+
+  {/* 회원 가입 페이지 */}
+  <Route path="/signup" element={<Signup />} />
 </Routes>
     </>
   );

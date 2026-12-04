@@ -34,7 +34,7 @@ function Home({ searchKeyword }) {
     fetchBooks();
 
     // 3초마다 도서 데이터 갱신
-    const interval = setInterval(fetchBooks, 3000);
+    const interval = setInterval(fetchBooks, 8080);
 
 
     return () => {
@@ -91,7 +91,7 @@ function Home({ searchKeyword }) {
     fetchReviews();
 
     // 3초마다 리뷰 데이터 갱신
-    const interval = setInterval(fetchReviews, 3000);
+    const interval = setInterval(fetchReviews, 8080);
 
     return () => {
       cancelled = true;
