@@ -51,6 +51,9 @@ function Header({ onSearch }) {
         </button>
         
       </form>
+      <NavLink to="/Login" className="header-login">
+      로그인
+      </NavLink>
     </header>
   );
 }

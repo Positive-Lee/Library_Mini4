@@ -9,6 +9,7 @@ import { Route, Routes, useNavigate } from 'react-router-dom';
 import Home from './Home';
 import BookContent from './BookContent';
 import BookEdit from './BookEdit';
+import Login from './Login';
 
 function App() {
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -46,6 +47,9 @@ function App() {
 
   {/* 도서 수정 */}
   <Route path="/books/:id/edit" element={<BookEdit />} />
+
+  {/* 로그인 페이지 */}
+  <Route path="/login" element={<Login />} />
 </Routes>
     </>
   );
