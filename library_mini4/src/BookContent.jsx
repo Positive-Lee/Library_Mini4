@@ -29,14 +29,9 @@ function BookContent() {
       if (!book) return;
 
       try {
-        const res = await fetch(`http://localhost:8080/books/${id}`, {
+          const path = type === "recommend" ? "recommend" : "not-recommend";
+          const res = await fetch(`http://localhost:8080/books/${id}/${path}`, {
           method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            [type]: (book[type] ?? 0) + 1,
-          }),
         });
 
         if (!res.ok) {

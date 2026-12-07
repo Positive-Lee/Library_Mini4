@@ -55,7 +55,7 @@ function Home({ searchKeyword }) {
       try {
 
         const response = await fetch(
-          "http://localhost:3000/reviews"
+          "http://localhost:8080/reviews"
         );
 
         if (!response.ok) {
